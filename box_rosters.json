@@ -1,0 +1,197 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-30",
+  "boxes": [
+    {
+      "id": "cp-tau-empire-2024",
+      "name": "Combat Patrol: T'au Empire",
+      "matchKeywords": ["combat patrol", "t'au empire", "tau empire"],
+      "game": "Warhammer 40K",
+      "faction": "T'au Empire",
+      "category": "Combat Patrol",
+      "edition": "10e",
+      "members": [
+        { "name": "Commander in Enforcer Battlesuit", "qty": 1, "role": "Character" },
+        { "name": "Devilfish", "qty": 1, "role": "Transport" },
+        { "name": "Breacher Team", "qty": 10, "role": "Battleline" },
+        { "name": "Pathfinder Team", "qty": 10, "role": "Infantry" }
+      ]
+    },
+    {
+      "id": "cp-space-marines-2023",
+      "name": "Combat Patrol: Space Marines",
+      "matchKeywords": ["combat patrol", "space marines"],
+      "game": "Warhammer 40K",
+      "faction": "Space Marines",
+      "category": "Combat Patrol",
+      "edition": "10e",
+      "members": [
+        { "name": "Captain in Terminator Armour", "qty": 1, "role": "Character" },
+        { "name": "Librarian in Terminator Armour", "qty": 1, "role": "Character" },
+        { "name": "Terminator Squad", "qty": 5, "role": "Infantry" },
+        { "name": "Infernus Squad", "qty": 5, "role": "Infantry" }
+      ]
+    },
+    {
+      "id": "cp-adepta-sororitas-2024",
+      "name": "Combat Patrol: Adepta Sororitas",
+      "matchKeywords": ["combat patrol", "adepta sororitas"],
+      "game": "Warhammer 40K",
+      "faction": "Adepta Sororitas",
+      "category": "Combat Patrol",
+      "edition": "10e",
+      "members": [
+        { "name": "Canoness", "qty": 1, "role": "Character" },
+        { "name": "Arco-flagellants", "qty": 10, "role": "Infantry" },
+        { "name": "Celestian Sacresants", "qty": 5, "role": "Infantry" },
+        { "name": "Battle Sisters Squad", "qty": 10, "role": "Battleline" }
+      ]
+    },
+    {
+      "id": "cp-orks-2024",
+      "name": "Combat Patrol: Orks",
+      "matchKeywords": ["combat patrol", "orks"],
+      "game": "Warhammer 40K",
+      "faction": "Orks",
+      "category": "Combat Patrol",
+      "edition": "10e",
+      "members": [
+        { "name": "Beastboss", "qty": 1, "role": "Character" },
+        { "name": "Beast Snagga Boyz", "qty": 20, "role": "Battleline" },
+        { "name": "Squighog Boyz", "qty": 4, "role": "Mounted" }
+      ]
+    },
+    {
+      "id": "cp-necrons-2023",
+      "name": "Combat Patrol: Necrons",
+      "matchKeywords": ["combat patrol", "necrons"],
+      "game": "Warhammer 40K",
+      "faction": "Necrons",
+      "category": "Combat Patrol",
+      "edition": "10e",
+      "members": [
+        { "name": "Overlord", "qty": 1, "role": "Character" },
+        { "name": "Canoptek Doomstalker", "qty": 1, "role": "Vehicle" },
+        { "name": "Skorpekh Destroyers", "qty": 3, "role": "Infantry" },
+        { "name": "Necron Warriors", "qty": 10, "role": "Battleline" },
+        { "name": "Canoptek Scarab Swarm", "qty": 3, "role": "Swarm" }
+      ]
+    },
+    {
+      "id": "cp-tyranids-2023",
+      "name": "Combat Patrol: Tyranids",
+      "matchKeywords": ["combat patrol", "tyranids"],
+      "game": "Warhammer 40K",
+      "faction": "Tyranids",
+      "category": "Combat Patrol",
+      "edition": "10e",
+      "members": [
+        { "name": "Winged Tyranid Prime", "qty": 1, "role": "Character" },
+        { "name": "Psychophage", "qty": 1, "role": "Monster" },
+        { "name": "Von Ryan's Leapers", "qty": 3, "role": "Infantry" },
+        { "name": "Barbgaunts", "qty": 5, "role": "Infantry" },
+        { "name": "Termagants", "qty": 20, "role": "Battleline" },
+        { "name": "Ripper Swarms", "qty": 2, "role": "Swarm" }
+      ]
+    },
+    {
+      "id": "cp-astra-militarum-2025",
+      "name": "Combat Patrol: Astra Militarum",
+      "matchKeywords": ["combat patrol", "astra militarum"],
+      "game": "Warhammer 40K",
+      "faction": "Astra Militarum",
+      "category": "Combat Patrol",
+      "edition": "10e",
+      "members": [
+        { "name": "Cadian Command Squad", "qty": 5, "role": "Character" },
+        { "name": "Cadian Shock Troops", "qty": 20, "role": "Battleline" },
+        { "name": "Armoured Sentinel", "qty": 1, "role": "Vehicle" },
+        { "name": "Field Ordnance Battery", "qty": 2, "role": "Artillery" }
+      ]
+    },
+    {
+      "id": "kt-pathfinders",
+      "name": "Pathfinder Kill Team",
+      "matchKeywords": ["kill team", "pathfinder"],
+      "game": "Kill Team",
+      "faction": "T'au Empire",
+      "category": "Kill Team",
+      "edition": "Current",
+      "members": [
+        { "name": "Shas'ui Pathfinder", "qty": 1, "role": "Leader" },
+        { "name": "Marksman", "qty": 1, "role": "Operative" },
+        { "name": "Drone Controller", "qty": 1, "role": "Operative" },
+        { "name": "Transpectral Interference", "qty": 1, "role": "Operative" },
+        { "name": "Grenadier", "qty": 1, "role": "Operative" },
+        { "name": "Medical Technician", "qty": 1, "role": "Operative" },
+        { "name": "Weapons Expert", "qty": 1, "role": "Operative" },
+        { "name": "Assault Grenadier", "qty": 1, "role": "Operative" },
+        { "name": "Recon Drone", "qty": 1, "role": "Drone" },
+        { "name": "Marker Drone", "qty": 1, "role": "Drone" }
+      ]
+    },
+    {
+      "id": "kt-kommandos",
+      "name": "Kommandos Kill Team",
+      "matchKeywords": ["kill team", "kommandos"],
+      "game": "Kill Team",
+      "faction": "Orks",
+      "category": "Kill Team",
+      "edition": "Current",
+      "members": [
+        { "name": "Kommando Nob", "qty": 1, "role": "Leader" },
+        { "name": "Burna Boy", "qty": 1, "role": "Operative" },
+        { "name": "Breacha Boy", "qty": 1, "role": "Operative" },
+        { "name": "Comms Boy", "qty": 1, "role": "Operative" },
+        { "name": "Dakka Boy", "qty": 1, "role": "Operative" },
+        { "name": "Rokkit Boy", "qty": 1, "role": "Operative" },
+        { "name": "Slasha Boy", "qty": 1, "role": "Operative" },
+        { "name": "Snipa Boy", "qty": 1, "role": "Operative" },
+        { "name": "Kommando Boy", "qty": 2, "role": "Operative" },
+        { "name": "Bomb Squig", "qty": 1, "role": "Equipment" },
+        { "name": "Kommando Grot", "qty": 1, "role": "Operative" }
+      ]
+    },
+    {
+      "id": "kt-death-korps",
+      "name": "Death Korps of Krieg",
+      "matchKeywords": ["kill team", "death korps"],
+      "game": "Kill Team",
+      "faction": "Astra Militarum",
+      "category": "Kill Team",
+      "edition": "Current",
+      "members": [
+        { "name": "Watchmaster", "qty": 1, "role": "Leader" },
+        { "name": "Confidant", "qty": 1, "role": "Operative" },
+        { "name": "Bruiser", "qty": 1, "role": "Operative" },
+        { "name": "Comms", "qty": 1, "role": "Operative" },
+        { "name": "Demolition", "qty": 1, "role": "Operative" },
+        { "name": "Gunner", "qty": 1, "role": "Operative" },
+        { "name": "Hardened", "qty": 1, "role": "Operative" },
+        { "name": "Medic", "qty": 1, "role": "Operative" },
+        { "name": "Sniper", "qty": 1, "role": "Operative" },
+        { "name": "Spotter", "qty": 1, "role": "Operative" },
+        { "name": "Zealot", "qty": 1, "role": "Operative" },
+        { "name": "Trooper", "qty": 3, "role": "Operative" }
+      ]
+    }
+  ],
+  "units": [
+    { "game": "Warhammer 40K", "faction": "Space Marines", "name": "Intercessor Squad", "defaultQty": 10, "role": "Battleline" },
+    { "game": "Warhammer 40K", "faction": "Space Marines", "name": "Terminator Squad", "defaultQty": 5, "role": "Infantry" },
+    { "game": "Warhammer 40K", "faction": "Space Marines", "name": "Captain in Terminator Armour", "defaultQty": 1, "role": "Character" },
+    { "game": "Warhammer 40K", "faction": "Space Marines", "name": "Redemptor Dreadnought", "defaultQty": 1, "role": "Vehicle" },
+    { "game": "Warhammer 40K", "faction": "Astra Militarum", "name": "Cadian Shock Troops", "defaultQty": 10, "role": "Battleline" },
+    { "game": "Warhammer 40K", "faction": "Astra Militarum", "name": "Leman Russ Battle Tank", "defaultQty": 1, "role": "Vehicle" },
+    { "game": "Warhammer 40K", "faction": "Orks", "name": "Boyz", "defaultQty": 10, "role": "Battleline" },
+    { "game": "Warhammer 40K", "faction": "Orks", "name": "Beast Snagga Boyz", "defaultQty": 10, "role": "Battleline" },
+    { "game": "Warhammer 40K", "faction": "Necrons", "name": "Necron Warriors", "defaultQty": 10, "role": "Battleline" },
+    { "game": "Warhammer 40K", "faction": "Tyranids", "name": "Termagants", "defaultQty": 10, "role": "Battleline" },
+    { "game": "Warhammer 40K", "faction": "T'au Empire", "name": "Breacher Team", "defaultQty": 10, "role": "Battleline" },
+    { "game": "Warhammer 40K", "faction": "T'au Empire", "name": "Crisis Battlesuits", "defaultQty": 3, "role": "Vehicle" },
+    { "game": "Age of Sigmar", "faction": "Stormcast Eternals", "name": "Liberators", "defaultQty": 5, "role": "Infantry" },
+    { "game": "Age of Sigmar", "faction": "Skaven", "name": "Clanrats", "defaultQty": 20, "role": "Infantry" },
+    { "game": "Age of Sigmar", "faction": "Orruk Warclans", "name": "Ardboyz", "defaultQty": 10, "role": "Infantry" },
+    { "game": "Age of Sigmar", "faction": "Soulblight Gravelords", "name": "Deathrattle Skeletons", "defaultQty": 10, "role": "Infantry" }
+  ]
+}
