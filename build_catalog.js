@@ -81,6 +81,64 @@ function classifyGameAndCategory(title, productType = '', tags = '', vendor = ''
   return { publisher, game, category };
 }
 
+function detectFaction(title, productType = '', tags = '') {
+  const hay = `${title} ${productType} ${tags}`.toLowerCase();
+
+  // Warhammer 40K & Horus Heresy
+  if (/\bt'?au\b|farsight|kroot|breacher|pathfinder|crisis battlesuit|devilfish|broadside|riptide|ghostkeel|stealth battlesuit/.test(hay)) return "T'au Empire";
+  if (/space marine|adeptus astartes|ultramarine|blood angel|dark angel|space wolve|black templar|imperial fist|salamander|iron hand|raven guard|white scar|deathwatch|grey knight|intercessor|terminator|dreadnought|infernus/.test(hay)) return 'Space Marines';
+  if (/adepta sororitas|sisters of battle|canoness|sacresant|arco-flagellant|battle sister|seraphim|zephyrim|retributor|exorcist|immolator/.test(hay)) return 'Adepta Sororitas';
+  if (/astra militarum|imperial guard|cadian|catachan|death korps|krieg|leman russ|rogal dorn|sentinel|kasrkin|tempestus/.test(hay)) return 'Astra Militarum';
+  if (/adeptus mechanicus|skitarii|kastelan|dunecrawler|tech-priest|belisarius/.test(hay)) return 'Adeptus Mechanicus';
+  if (/adeptus custodes|custodian|allarus|vertus praetor|sisters of silence/.test(hay)) return 'Adeptus Custodes';
+  if (/imperial knight|armiger|questoris|dominus/.test(hay)) return 'Imperial Knights';
+  if (/chaos space marine|heretic astartes|legionaries|abaddon|black legion|word bearer|iron warrior|alpha legion|night lord/.test(hay)) return 'Chaos Space Marines';
+  if (/death guard|plague marine|poxwalker|mortarion|bloat-drone/.test(hay)) return 'Death Guard';
+  if (/thousand sons|rubric marine|scarab occult|magnus|tzangor|tzaangor/.test(hay)) return 'Thousand Sons';
+  if (/world eaters|khorne berzerker|eightbound|angron|jakhals/.test(hay)) return 'World Eaters';
+  if (/chaos knight|war dog/.test(hay)) return 'Chaos Knights';
+  if (/chaos daemon|bloodletter|daemonette|plaguebearer|pink horror|great unclean one|bloodthirster|keeper of secrets/.test(hay)) return 'Chaos Daemons';
+  if (/\borks?\b|beast snagga|squighog|boyz|nobz|gretchin|kommando|warboss|deff dread|trukk|meganobz/.test(hay)) return 'Orks';
+  if (/necron|overlord|doomstalker|skorpekh|warrior|immortal|lychguard|canoptek|flayed one/.test(hay)) return 'Necrons';
+  if (/tyranid|termagant|hormagaunt|carnifex|hive tyrant|psychophage|barbgaunt|ripper|genestealer|lictor|zoanthrope|biovore/.test(hay)) return 'Tyranids';
+  if (/genestealer cult|neophyte|acolyte|aberrant|patriarch|magus/.test(hay)) return 'Genestealer Cults';
+  if (/aeldari|craftworld|eldar|aspect warrior|farseer|wraithguard|wraithlord|guardian|dire avenger|howling banshee/.test(hay)) return 'Aeldari';
+  if (/drukhari|dark eldar|kabalite|wych|incubi|raider|ravager|archon/.test(hay)) return 'Drukhari';
+  if (/leagues of votann|hearthkyn|einhyr|sagitaur|hekaton|brokhyr/.test(hay)) return 'Leagues of Votann';
+  if (/imperial agent|inquisitor|assassin|arbites|exaction/.test(hay)) return 'Imperial Agents';
+
+  // Age of Sigmar
+  if (/stormcast/.test(hay)) return 'Stormcast Eternals';
+  if (/skaven|clanrat|stormvermin|rat ogor|warp lightning|grey seer/.test(hay)) return 'Skaven';
+  if (/orruk|ironjawz|kruleboyz|ardboyz|gutrippaz/.test(hay)) return 'Orruk Warclans';
+  if (/soulblight|deathrattle|vampire lord|blood knight|grave guard/.test(hay)) return 'Soulblight Gravelords';
+  if (/seraphon|saurus|skink|kroxigor|slann/.test(hay)) return 'Seraphon';
+  if (/sylvaneth|dryad|kurnoth|treelord/.test(hay)) return 'Sylvaneth';
+  if (/kharadron|arkanaut|frigate|ironclad/.test(hay)) return 'Kharadron Overlords';
+  if (/fyreslayer|vulkite|hearthguard/.test(hay)) return 'Fyreslayers';
+  if (/idoneth|deepkin|namarti|akhelian/.test(hay)) return 'Idoneth Deepkin';
+  if (/lumineth|vanari|alarith/.test(hay)) return 'Lumineth Realm-lords';
+  if (/slaves to darkness|chaos warrior|chaos knight|varanguard/.test(hay)) return 'Slaves to Darkness';
+  if (/nighthaunt|chainrasp|bladegheist/.test(hay)) return 'Nighthaunt';
+  if (/ossiarch|mortek|necropolis stalker/.test(hay)) return 'Ossiarch Bonereapers';
+  if (/flesh-eater|ghoul|crypt horror|crypt flayer/.test(hay)) return 'Flesh-eater Courts';
+  if (/gloomspite|grot|squig|troggoth/.test(hay)) return 'Gloomspite Gitz';
+  if (/ogor mawtribe|irongut|glutton/.test(hay)) return 'Ogor Mawtribes';
+  if (/sons of behemat|mega-gargant|mancrusher/.test(hay)) return 'Sons of Behemat';
+  if (/maggotkin|blightking|putrid/.test(hay)) return 'Maggotkin of Nurgle';
+  if (/hedonites|blissbarb|symbaresh/.test(hay)) return 'Hedonites of Slaanesh';
+  if (/blades of khorne|bloodreaver|blood warrior/.test(hay)) return 'Blades of Khorne';
+  if (/disciples of tzeentch|kairic acolyte/.test(hay)) return 'Disciples of Tzeentch';
+
+  // The Old World
+  if (/bretonnia/.test(hay)) return 'Kingdom of Bretonnia';
+  if (/tomb king/.test(hay)) return 'Tomb Kings of Khemri';
+  if (/dwarfen mountain/.test(hay)) return 'Dwarfen Mountain Holds';
+  if (/orc & goblin|orc and goblin/.test(hay)) return 'Orc & Goblin Tribes';
+
+  return '';
+}
+
 async function fetchShopifyProducts(domain) {
   const items = [];
   const seen = new Set();
@@ -107,6 +165,7 @@ async function fetchShopifyProducts(domain) {
         seen.add(key);
 
         const { publisher, game, category } = classifyGameAndCategory(title, productType, tags, vendor);
+        const faction = detectFaction(title, productType, tags);
         const variant = item.variants?.[0] || {};
         items.push({
           id: String(item.handle || key.replace(/[^a-z0-9]+/g, '-')),
@@ -115,7 +174,7 @@ async function fetchShopifyProducts(domain) {
           barcode: variant.barcode || '',
           publisher,
           game,
-          faction: '',
+          faction,
           category,
           members: [],
           source: `shopify:${domain}`,
