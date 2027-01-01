@@ -2,29 +2,65 @@
  * ForgeLedger — build_catalog.js
  *
  * Merges:
- *   Layer 1: Live Shopify retail feed (/products.json?limit=250)
+ *   Layer 1: Live Shopify retail feeds (/products.json?limit=250)
  *   Layer 2: Local box_rosters.json (box contents + Game -> Faction -> Unit taxonomy)
  *
  * Into a single CORS-free static `catalog.json` that ForgeLedger fetches in 1 request.
  *
  * Usage (Node 18+):
  *   node build_catalog.js
- *   SHOPIFY_DOMAIN=your-store.com node build_catalog.js
+ *   SHOPIFY_DOMAINS=a.com,b.com node build_catalog.js
  */
 
 const fs = require('fs');
 const path = require('path');
 
-const SHOPIFY_DOMAIN = process.env.SHOPIFY_DOMAIN || 'wargameportal.com';
+// Pull from multiple Shopify storefronts so limited-run Battleforces &
+// out-of-stock kits stay in your master catalog automatically.
+const SHOPIFY_DOMAINS = (
+  process.env.SHOPIFY_DOMAINS ||
+  process.env.SHOPIFY_DOMAIN ||
+  'wargameportal.com,herrickgames.com,gamersguildaz.com'
+)
+  .split(',')
+  .map((d) => d.trim())
+  .filter(Boolean);
+
 const MAX_PAGES = 40;
 const EXCLUDE_RE = /(citadel|vallejo|army painter|pro acryl|paint|brush|spray|primer|glue|cement|tool|knife|clipper|pallet|palette|water-pot|book|codex|battletome|rulebook|novel|ebook|audiobook|cards|dice|mat|token|transfer|white dwarf|gift card|voucher|magazine|sleeves|deck box)/i;
 
-function classifyGameAndCategory(title, productType = '', tags = '') {
-  const hay = `${title} ${productType} ${tags}`.toLowerCase();
+function classifyGameAndCategory(title, productType = '', tags = '', vendor = '') {
+  const hay = `${title} ${productType} ${tags} ${vendor}`.toLowerCase();
+  let publisher = 'Games Workshop';
   let game = 'Warhammer 40K';
   let category = 'Unit / Kit';
 
-  if (/kill team|kill-team/.test(hay)) { game = 'Kill Team'; category = 'Kill Team'; }
+  // Detect non-GW manufacturers & board games first
+  if (/warlord games|bolt action|black powder|hail caesar|pike & shotte|blood red skies|konflikt '47/.test(hay)) {
+    publisher = 'Warlord Games';
+    if (/bolt action/.test(hay)) game = 'Bolt Action';
+    else if (/black powder/.test(hay)) game = 'Black Powder';
+    else if (/hail caesar/.test(hay)) game = 'Hail Caesar';
+    else if (/blood red skies/.test(hay)) game = 'Blood Red Skies';
+    else if (/konflikt '47/.test(hay)) game = "Konflikt '47";
+    else game = 'Warlord Games';
+  }
+  else if (/atomic mass|star wars legion|shatterpoint|marvel crisis protocol/.test(hay)) {
+    publisher = 'Atomic Mass Games';
+    if (/shatterpoint/.test(hay)) game = 'Star Wars: Shatterpoint';
+    else if (/legion/.test(hay)) game = 'Star Wars: Legion';
+    else game = 'Marvel: Crisis Protocol';
+  }
+  else if (/corvus belli|\binfinity\b/.test(hay)) { publisher = 'Corvus Belli'; game = 'Infinity'; }
+  else if (/board game|tabletop game|cmon|zombicide|gloomhaven|frosthaven|nemesis|blood rage/.test(hay)) {
+    publisher = 'Board Games';
+    game = 'Board Games';
+    category = 'Board Game';
+  }
+  // All Warhammer game systems
+  else if (/kill team|kill-team/.test(hay)) { game = 'Kill Team'; category = 'Kill Team'; }
+  else if (/legions imperialis/.test(hay)) { game = 'Legions Imperialis'; category = 'Detachment'; }
+  else if (/adeptus titanicus/.test(hay)) { game = 'Adeptus Titanicus'; category = 'Titan'; }
   else if (/age of sigmar|\baos\b|spearhead|stormcast|skaven|orruk|soulblight|seraphon|sylvaneth|kharadron|fyreslayer|idoneth|lumineth|khorne bloodbound|hedonites|maggotkin|slaves to darkness|ossiarch|flesh-eater|nighthaunt|gloomspite|ogor|sons of behemat/.test(hay)) {
     game = 'Age of Sigmar';
     category = /spearhead/.test(hay) ? 'Spearhead' : 'Unit / Kit';
@@ -40,8 +76,9 @@ function classifyGameAndCategory(title, productType = '', tags = '') {
   if (/combat patrol/.test(hay)) category = 'Combat Patrol';
   else if (/boarding patrol/.test(hay)) category = 'Boarding Patrol';
   else if (/battleforce/.test(hay)) category = 'Battleforce';
+  else if (/starter set|launch box/.test(hay)) category = 'Starter Set';
 
-  return { game, category };
+  return { publisher, game, category };
 }
 
 async function fetchShopifyProducts(domain) {
@@ -62,20 +99,21 @@ async function fetchShopifyProducts(domain) {
         const vendor = String(item.vendor || '').trim();
         const productType = String(item.product_type || '').trim();
         const tags = Array.isArray(item.tags) ? item.tags.join(' ') : String(item.tags || '');
-        const isGW = /games workshop|warhammer|citadel|kill team|necromunda|blood bowl|horus heresy|old world|age of sigmar|warcry|underworlds/i.test(`${vendor} ${productType} ${tags} ${title}`);
-        if (!isGW || !title || EXCLUDE_RE.test(`${title} ${productType}`)) continue;
+        const isKnownSystem = /games workshop|warhammer|citadel|kill team|necromunda|blood bowl|horus heresy|old world|age of sigmar|warcry|underworlds|legions imperialis|adeptus titanicus|middle-earth|warlord games|bolt action|atomic mass|star wars legion|shatterpoint|marvel crisis protocol|corvus belli|board game/i.test(`${vendor} ${productType} ${tags} ${title}`);
+        if (!isKnownSystem || !title || EXCLUDE_RE.test(`${title} ${productType}`)) continue;
 
         const key = title.toLowerCase();
         if (seen.has(key)) continue;
         seen.add(key);
 
-        const { game, category } = classifyGameAndCategory(title, productType, tags);
+        const { publisher, game, category } = classifyGameAndCategory(title, productType, tags, vendor);
         const variant = item.variants?.[0] || {};
         items.push({
           id: String(item.handle || key.replace(/[^a-z0-9]+/g, '-')),
           name: title,
           sku: variant.sku || '',
           barcode: variant.barcode || '',
+          publisher,
           game,
           faction: '',
           category,
@@ -107,8 +145,13 @@ async function main() {
     ? JSON.parse(fs.readFileSync(overlayPath, 'utf8'))
     : { boxes: [], units: [] };
 
-  console.log(`[build_catalog] Fetching retail products from ${SHOPIFY_DOMAIN}...`);
-  const retail = await fetchShopifyProducts(SHOPIFY_DOMAIN);
+  const retail = [];
+  for (const domain of SHOPIFY_DOMAINS) {
+    console.log(`[build_catalog] Fetching retail products from ${domain}...`);
+    const batch = await fetchShopifyProducts(domain);
+    console.log(`[build_catalog]   -> ${batch.length} items from ${domain}`);
+    retail.push(...batch);
+  }
 
   const mergedBoxes = new Map();
 
@@ -119,6 +162,7 @@ async function main() {
       name: box.name,
       sku: '',
       barcode: '',
+      publisher: box.publisher || 'Games Workshop',
       game: box.game,
       faction: box.faction,
       category: box.category,
@@ -149,7 +193,7 @@ async function main() {
   const catalog = {
     version: '1.0.0',
     generatedAt: new Date().toISOString(),
-    source: SHOPIFY_DOMAIN,
+    sources: SHOPIFY_DOMAINS,
     boxes: Array.from(mergedBoxes.values()).sort((a, b) => a.name.localeCompare(b.name)),
     units: overlay.units || [],
   };
